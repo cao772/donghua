@@ -1,0 +1,7 @@
+{
+  "name": "unsaid-film",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "three": "0.187.0", "esbuild": "0.25.12" }
+}

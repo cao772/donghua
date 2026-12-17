@@ -4,6 +4,28 @@
 
 [动画制作 Skill](skills/donghua/SKILL.md) · [18 项动画资源的适用场景](skills/donghua/references/toolkit.md)
 
+## 《未说出口》 · 80 秒科幻短片
+
+林遥为失语的母亲做了一个会说话的盒子。二十二年后，盒子用林遥的声音替她同意了一件事。按键次数为零。
+
+[故事与未来时间线](films/unsaid/时间线.md) · [动画工程](films/unsaid) · [中文对白与时间码](films/unsaid/lines.json)
+
+病房在 Blender 5.3 中建模，Three.js 负责机位、开关动作、城市、神经信号与机器核心。配乐和拟音由 NumPy 合成，中文配音在本机使用 [Kokoro 1.1 中文多语模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_1.tar.bz2)。点云采样的通用面部网格来自 [MediaPipe canonical face model](https://github.com/google-ai-edge/mediapipe/blob/ad9cf0119012e8f851f9f0f0ef5e8b6ca0040be4/mediapipe/modules/face_geometry/data/canonical_face_model.obj)，随附 [Apache 2.0 许可](films/unsaid/mediapipe-license.txt)。
+
+在 macOS 上使用 Node.js、Chrome、FFmpeg 和 Python 3.11。进入 `films/unsaid`，将模型解压到当前目录的 `kokoro-int8-multi-lang-v1_1`。已包含渲染所需的 GLB。修改病房模型时，可先用 Blender 在后台执行 `window.py`，重新生成项目与 GLB。
+
+```sh
+npm ci
+npm run render
+python3.11 -m venv .venv
+.venv/bin/python -m pip install numpy scipy soundfile sherpa-onnx==2.0.4
+.venv/bin/python -c "from score import render_audio; render_audio('score.wav')"
+.venv/bin/python voices.py kokoro-int8-multi-lang-v1_1 voices.wav
+.venv/bin/python finish.py voices.wav score.wav
+```
+
+成片为 `未说出口.mp4`。查看关键镜头时，可用 `node render.mjs 11.8 31.5 52 74.3` 将指定时刻输出到临时目录。
+
 ## 《收到》 · 10 秒有声预演
 
 礁石上的机器人打出两短一长的灯语。远处有一颗星照着闪了三次。等它游近，机器人才看清那是鲸的眼睛。

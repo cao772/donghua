@@ -1,0 +1,5 @@
+*.blend
+*.blend1
+*.wav
+kokoro-int8-multi-lang-*/
+*.tar.bz2
