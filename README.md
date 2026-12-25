@@ -4,6 +4,12 @@
 
 [动画制作 Skill](skills/donghua/SKILL.md) · [18 项动画资源的适用场景](skills/donghua/references/toolkit.md)
 
+## 《试击 07》 · 8 秒人形机器人动作试验
+
+07 号走近测力靶，握拳、转髋、出拳。第 120 帧拳面接触，靶垫压缩，滑台回弹。Blender 工程包含 2,968 个角色网格、167 根骨骼和两套 UV。脚步、电机、破空与重击音效由 Sound 生成。
+
+[建模、动作和渲染脚本](films/striker) · [三视图](films/striker/assets/M07.png) · [击靶画面](films/striker/assets/strike.png)
+
 ## 《未说出口》 · 80 秒科幻短片
 
 林遥为失语的母亲做了一个会说话的盒子。二十二年后，盒子用林遥的声音替她同意了一件事。按键次数为零。

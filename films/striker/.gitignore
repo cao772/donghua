@@ -1,0 +1,7 @@
+*.blend*
+*.wav
+foley/
+out/
+*.log
+
+.ruff_cache/
